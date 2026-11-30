@@ -80,7 +80,7 @@ test('data rusak atau dimanipulasi dibersihkan', () => {
   assert.equal(s.missionPoints('jejak-rem', 1), 30);
   assert.equal(s.isMissionDone('jejak-rem', 2), false);
   assert.equal(s.badgeCount(), 1);
-  assert.equal(s.getSetting('theme'), 'auto');
+  assert.equal(s.getSetting('theme'), 'light');
   assert.equal(s.getSetting('reducedMotion'), null);
   assert.equal(s.getSetting('sound'), false);
   assert.doesNotThrow(() => createStore(memStorage({ [STORAGE_KEY]: '{bukan json' })));

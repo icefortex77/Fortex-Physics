@@ -14,7 +14,7 @@ export function hitungPoin(level, hints = 0) {
   return Math.max(0, base - used * HINT_PENALTY);
 }
 
-const DEFAULT_SETTINGS = { theme: 'auto', reducedMotion: null, sound: false };
+const DEFAULT_SETTINGS = { theme: 'light', reducedMotion: null, sound: false };
 
 function sanitize(raw) {
   const out = { missions: {}, settings: { ...DEFAULT_SETTINGS } };

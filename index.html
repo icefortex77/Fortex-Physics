@@ -15,12 +15,14 @@
 
   <!-- Terapkan tema dan gerak sebelum cat pertama agar tidak berkedip. -->
   <script>
-    (function () {
+        (function () {
+      document.documentElement.setAttribute('data-theme', 'light'); 
       try {
         var s = JSON.parse(localStorage.getItem('fortex-physics:v1') || '{}').settings || {};
-        if (s.theme === 'light' || s.theme === 'dark') document.documentElement.setAttribute('data-theme', s.theme);
+        if (s.theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        else if (s.theme === 'auto') document.documentElement.removeAttribute('data-theme');
         if (typeof s.reducedMotion === 'boolean') document.documentElement.setAttribute('data-motion', s.reducedMotion ? 'reduce' : 'full');
-      } catch (e) { /* localStorage diblokir: pakai bawaan */ }
+      } catch (e) { }
     })();
   </script>
 
