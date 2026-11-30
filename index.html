@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fortex Physics: Pecahkan Kasus dengan Simulasi</title>
+  <meta name="description" content="Lab fisika virtual bertema detektif untuk siswa SMA: torsi, rangkaian listrik, gaya dan gerak, serta listrik statis lewat prediksi, eksperimen, dan penjelasan konsep.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#121212">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fortex Physics: Pecahkan Kasus dengan Simulasi">
+  <meta property="og:description" content="Empat berkas kasus, empat simulasi fisika interaktif. Gratis, tanpa akun, langsung di peramban.">
+  <meta property="og:locale" content="id_ID">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Terapkan tema dan gerak sebelum cat pertama agar tidak berkedip. -->
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('fortex-physics:v1') || '{}').settings || {};
+        if (s.theme === 'light' || s.theme === 'dark') document.documentElement.setAttribute('data-theme', s.theme);
+        if (typeof s.reducedMotion === 'boolean') document.documentElement.setAttribute('data-motion', s.reducedMotion ? 'reduce' : 'full');
+      } catch (e) { /* localStorage diblokir: pakai bawaan */ }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="modulepreload" href="js/main.js">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <header id="site-header" class="site-header"></header>
+
+  <div id="support-warning" class="banner banner--warn" role="alert" hidden>
+    Perambanmu kurang mutakhir. Gunakan Chrome/Edge 99+, Safari 16+, atau Firefox 112+ agar semua simulasi tampil benar.
+  </div>
+
+  <main id="main" class="site-main" tabindex="-1">
+    <noscript><p class="banner banner--warn">Fortex Physics membutuhkan JavaScript. Aktifkan JavaScript di peramban lalu muat ulang halaman.</p></noscript>
+    <p class="note loading">Memuat…</p>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <div id="live-polite" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="live-assertive" class="sr-only" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+  <script>
+    if (typeof CanvasRenderingContext2D === 'undefined' || typeof CanvasRenderingContext2D.prototype.roundRect !== 'function') {
+      document.getElementById('support-warning').hidden = false;
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+  <script nomodule>
+    document.getElementById('support-warning').hidden = false;
+  </script>
+</body>
+</html>
